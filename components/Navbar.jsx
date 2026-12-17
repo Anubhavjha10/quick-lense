@@ -34,7 +34,7 @@ export default function Navbar({ variant = "hero", cartCount = 2 }) {
     return (
       <nav className="flex items-center justify-between px-8 py-6 md:px-10">
         <span className="font-serif text-2xl font-semibold tracking-tight text-ink lowercase">
-          drift.
+          Quick Lense
         </span>
 
         <ul className="hidden items-center gap-9 text-sm font-medium tracking-wide text-ink/70 md:flex">
@@ -77,7 +77,7 @@ export default function Navbar({ variant = "hero", cartCount = 2 }) {
     <nav className="flex items-center justify-between px-8 py-6 md:px-10">
       <div className="flex items-center gap-2 text-ink">
         <LogoMark />
-        <span className="text-sm font-semibold tracking-[0.25em]">DRIFT</span>
+        <span className="text-sm font-semibold tracking-[0.25em]">Quick Lense</span>
       </div>
 
       <ul className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">

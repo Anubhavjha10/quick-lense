@@ -47,7 +47,7 @@ export default function Footer() {
                 WebkitTextFillColor: 'transparent',
               }}
             >
-              DRIFT
+              Quick Lense
             </h1>
             
             {/* Floating image over 'z' / 'y' */}
@@ -96,7 +96,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center text-ink/80 text-xs font-medium gap-4 md:gap-4 px-2 md:px-0">
             <div className="flex items-center gap-2">
               <span className="text-lg">©</span>
-              <p>2026 Drift. All rights reserved.</p>
+              <p>2026 Quick Lense. All rights reserved.</p>
             </div>
             <div className="flex gap-8">
               <a href="#" className="hover:text-ink transition-colors">Term & Condition</a>
