@@ -4,11 +4,13 @@ import { useRef } from "react";
 import { ArrowLeft, ArrowRight, ShoppingBag } from "lucide-react";
 import products, { popularPickImages } from "@/data/products";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useStore } from "@/components/store/StoreProvider";
 import TiltCard from "@/components/animations/TiltCard";
 
 export default function PopularPicks() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const { addToCart } = useStore();
 
   const scrollByCard = (dir: number): void => {
     scrollerRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
@@ -75,6 +77,7 @@ export default function PopularPicks() {
               </div>
               <button
                 type="button"
+                onClick={() => addToCart(product)}
                 aria-label={`Add ${product.name} to cart`}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EFEEEA] text-ink transition-colors hover:bg-ink hover:text-white"
               >

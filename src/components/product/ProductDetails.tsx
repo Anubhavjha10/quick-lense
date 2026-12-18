@@ -2,6 +2,7 @@
 
 import type { RefObject } from "react";
 import { Star, ShoppingBag } from "lucide-react";
+import { useStore } from "@/components/store/StoreProvider";
 import type { Product } from "@/types";
 
 interface ProductDetailsProps {
@@ -23,8 +24,9 @@ export default function ProductDetails({
   onSelectSize,
   onSelectColor,
 }: ProductDetailsProps) {
+  const { addToCart } = useStore();
   return (
-    <div className="relative flex flex-col justify-center overflow-hidden bg-white px-8 py-10 md:px-14">
+    <div className="relative flex flex-col justify-center overflow-hidden bg-white px-5 py-8 sm:px-8 md:px-14 lg:py-10">
       {/* Video as full bg — multiply blend strips the light studio background */}
       {mounted && (
         <video
@@ -54,7 +56,7 @@ export default function ProductDetails({
             <span className="text-ink/40">({product.reviews})</span>
           </div>
 
-          <h2 className="mt-3 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-ink md:text-5xl">
+          <h2 className="mt-3 text-3xl font-bold uppercase leading-[1.05] tracking-tight text-ink sm:text-4xl md:text-5xl">
             {product.name}
           </h2>
 
@@ -109,6 +111,7 @@ export default function ProductDetails({
 
         <button
           type="button"
+          onClick={() => addToCart(product, selectedSize, selectedColor)}
           className="mt-9 flex w-full items-center justify-between rounded-2xl bg-ink px-7 py-5 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.01]"
         >
           <span>ADD TO CART</span>

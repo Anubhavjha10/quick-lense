@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -71,19 +72,22 @@ export default function Footer() {
           </div>
 
           {/* Nav Links */}
-          <div className="flex flex-wrap justify-between items-center text-ink font-semibold text-sm border-b border-dashed border-ink/40 pb-4 mb-4 px-2 md:px-0">
-            <a href="#" className="hover:opacity-60 transition-opacity">
+          <div className="flex flex-wrap justify-between items-center gap-4 text-ink font-semibold text-sm border-b border-dashed border-ink/40 pb-4 mb-4 px-2 md:px-0">
+            <Link href="/" className="hover:opacity-60 transition-opacity">
               Home
-            </a>
-            <a href="#" className="hover:opacity-60 transition-opacity">
-              About
-            </a>
-            <a href="#" className="hover:opacity-60 transition-opacity">
-              Drops
-            </a>
-            <a href="#" className="hover:opacity-60 transition-opacity">
-              Fresh In
-            </a>
+            </Link>
+            <Link href="/shop" className="hover:opacity-60 transition-opacity">
+              Shop
+            </Link>
+            <Link href="/collections" className="hover:opacity-60 transition-opacity">
+              Collections
+            </Link>
+            <Link href="/about" className="hover:opacity-60 transition-opacity">
+              About Us
+            </Link>
+            <Link href="/contact" className="hover:opacity-60 transition-opacity">
+              Contact Us
+            </Link>
           </div>
 
           {/* Legal & Copyright */}

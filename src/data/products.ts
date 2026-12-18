@@ -18,6 +18,11 @@ const products: Product[] = [
     ],
     description:
       "A structured rectangle optical frame crafted in lightweight acetate with sculpted nose pads and balanced temple arms for crisp everyday wear.",
+    frameShape: "Rectangle",
+    frameMaterial: "Acetate & Metal",
+    filterTags: ["All Eyewear", "Optical Frames", "Square & Rectangle"],
+    collectionSlugs: ["the-classics", "everyday-eyewear", "urban-essentials"],
+    imageStyle: "contain",
   },
   {
     id: 2,
@@ -36,6 +41,12 @@ const products: Product[] = [
     ],
     description:
       "Bold square silhouette cut from polished acetate with keyhole bridge detailing and smooth hinges for comfortable all-day optical wear.",
+    frameShape: "Square",
+    frameMaterial: "Polished Acetate",
+    badge: "POPULAR",
+    filterTags: ["All Eyewear", "Optical Frames", "Square & Rectangle"],
+    collectionSlugs: ["the-classics", "everyday-eyewear", "statement-frames"],
+    imageStyle: "contain",
   },
   {
     id: 3,
@@ -54,6 +65,11 @@ const products: Product[] = [
     ],
     description:
       "A clean-lined metal optical frame with a slender bridge and adjustable nose pads, engineered for a straight, featherlight everyday fit.",
+    frameShape: "Geometric",
+    frameMaterial: "Lightweight Metal",
+    filterTags: ["All Eyewear", "Optical Frames"],
+    collectionSlugs: ["everyday-eyewear", "urban-essentials"],
+    imageStyle: "contain",
   },
   {
     id: 4,
@@ -72,6 +88,11 @@ const products: Product[] = [
     ],
     description:
       "Round-lens sunglasses featuring contoured acetate rims, a classic saddle bridge, and tinted sun lenses for effortless everyday framing.",
+    frameShape: "Round",
+    frameMaterial: "Acetate",
+    filterTags: ["All Eyewear", "Sunglasses", "Round Frames"],
+    collectionSlugs: ["premium-sunglasses", "statement-frames"],
+    imageStyle: "contain",
   },
   {
     id: 5,
@@ -90,6 +111,12 @@ const products: Product[] = [
     ],
     description:
       "Teardrop aviator sunglasses with a sleek double bridge and slim metallic temples — a timeless shape designed for balanced coverage.",
+    frameShape: "Aviator",
+    frameMaterial: "Brushed Metal",
+    badge: "ICONIC",
+    filterTags: ["All Eyewear", "Sunglasses", "Aviators"],
+    collectionSlugs: ["aviator-collection", "premium-sunglasses", "the-classics"],
+    imageStyle: "contain",
   },
   {
     id: 6,
@@ -108,6 +135,12 @@ const products: Product[] = [
     ],
     description:
       "Full-rim square sunglasses with beveled edges and wide temple arms, finished in rich tonal acetate for confident daily wear.",
+    frameShape: "Square",
+    frameMaterial: "Beveled Acetate",
+    badge: "TOP RATED",
+    filterTags: ["All Eyewear", "Sunglasses", "Square & Rectangle"],
+    collectionSlugs: ["premium-sunglasses", "urban-essentials", "statement-frames"],
+    imageStyle: "contain",
   },
 ];
 
@@ -119,5 +152,123 @@ export const popularPickImages: Record<number, string> = {
   5: "/others/146c86a67aec1b902ab4ecef836dfb04.jpg",
   6: "/others/b52b380b08e44f972ce05856a7b9cc9f.jpg",
 };
+
+/**
+ * Full eyewear catalog combining the core showcase frames (IDs 1-6)
+ * with the homepage New Arrivals eyewear items (IDs 7-10) without duplicating prices or assets.
+ */
+export const shopCatalog: Product[] = [
+  ...products,
+  {
+    id: 7,
+    image: "/others/8028e4627b84d16f84581f0bc379e0ad.jpg",
+    name: "Vintage Clubmaster Frame",
+    category: "Optical Frames",
+    price: 78.0,
+    originalPrice: 96.0,
+    rating: 4.6,
+    reviews: 54,
+    sizes: ["48", "50", "52", "54", "56"],
+    defaultSize: "52",
+    colors: [
+      { name: "Tortoise", hex: "#5A4636" },
+      { name: "Matte Black", hex: "#111111" },
+      { name: "Sage", hex: "#7C8570" },
+    ],
+    description:
+      "Semi-rimless browline optical frame with gold-tone bridge and sculpted temples.",
+    frameShape: "Browline",
+    frameMaterial: "Acetate & Alloy",
+    badge: "NEW",
+    filterTags: ["All Eyewear", "Optical Frames"],
+    collectionSlugs: ["the-classics", "everyday-eyewear"],
+    imageStyle: "cover",
+  },
+  {
+    id: 8,
+    image: "/others/f3ad03722e2a8cdb3bfbd672040769f5.jpg",
+    name: "Modern Round Optical Frame",
+    category: "Optical Frames",
+    price: 82.0,
+    originalPrice: null,
+    rating: 4.7,
+    reviews: 61,
+    sizes: ["48", "50", "52", "54", "56"],
+    defaultSize: "50",
+    colors: [
+      { name: "Teal", hex: "#2C3A4B" },
+      { name: "Cream", hex: "#E7DFCF" },
+      { name: "Black", hex: "#111111" },
+    ],
+    description:
+      "Lightweight round acetate frame with slim keyhole bridge and balanced fit.",
+    frameShape: "Round",
+    frameMaterial: "Lightweight Acetate",
+    badge: "NEW",
+    filterTags: ["All Eyewear", "Optical Frames", "Round Frames"],
+    collectionSlugs: ["everyday-eyewear", "urban-essentials"],
+    imageStyle: "cover",
+  },
+  {
+    id: 9,
+    image: "/others/146c86a67aec1b902ab4ecef836dfb04.jpg",
+    name: "Premium Wayfarer Sunglasses",
+    category: "Sunglasses",
+    price: 88.0,
+    originalPrice: 104.0,
+    rating: 4.8,
+    reviews: 95,
+    sizes: ["48", "50", "52", "54", "56"],
+    defaultSize: "52",
+    colors: [
+      { name: "Jet Black", hex: "#111111" },
+      { name: "Warm Stone", hex: "#B8AFA0" },
+      { name: "Navy", hex: "#2C3A4B" },
+    ],
+    description:
+      "Classic trapezoidal sunglasses in glossy acetate with dark tinted lenses.",
+    frameShape: "Wayfarer",
+    frameMaterial: "Glossy Acetate",
+    badge: "NEW",
+    filterTags: ["All Eyewear", "Sunglasses", "Wayfarer"],
+    collectionSlugs: ["premium-sunglasses", "urban-essentials", "the-classics"],
+    imageStyle: "cover",
+  },
+  {
+    id: 10,
+    image: "/others/9e63a89253fd2a7372e9e4732a586374.jpg",
+    name: "Minimalist Transparent Frame",
+    category: "Optical Frames",
+    price: 74.0,
+    originalPrice: null,
+    rating: 4.5,
+    reviews: 42,
+    sizes: ["48", "50", "52", "54", "56"],
+    defaultSize: "52",
+    colors: [
+      { name: "Crystal Clear", hex: "#E7DFCF" },
+      { name: "Slate", hex: "#8C8C88" },
+      { name: "Ink", hex: "#111111" },
+    ],
+    description:
+      "Crystal-clear optical frame shaped with soft edges for an understated look.",
+    frameShape: "Square",
+    frameMaterial: "Clear Acetate",
+    badge: "NEW",
+    filterTags: ["All Eyewear", "Optical Frames", "Square & Rectangle"],
+    collectionSlugs: ["everyday-eyewear", "statement-frames"],
+    imageStyle: "cover",
+  },
+];
+
+export const shopCategoryTabs: string[] = [
+  "All Eyewear",
+  "Optical Frames",
+  "Sunglasses",
+  "Aviators",
+  "Wayfarer",
+  "Round Frames",
+  "Square & Rectangle",
+];
 
 export default products;

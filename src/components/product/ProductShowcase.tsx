@@ -205,8 +205,8 @@ export default function ProductShowcase() {
   }, []);
 
   return (
-    <section id="shop" className="showcase-section relative h-screen w-full bg-white">
-      <div className="grid h-full min-h-0 grid-cols-1 lg:grid-cols-[62%_38%]">
+    <section id="shop" className="showcase-section relative min-h-screen w-full bg-white lg:h-screen">
+      <div className="grid min-h-screen grid-cols-1 lg:h-full lg:min-h-0 lg:grid-cols-[62%_38%]">
         <ProductStage
           activeProduct={activeProduct}
           q1Product={q1Product}
