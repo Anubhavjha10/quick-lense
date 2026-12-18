@@ -137,11 +137,11 @@ export default function HeroSection() {
     >
       <VideoCutout
         src="/videos/hero.mp4"
-        className="pointer-events-none absolute inset-x-0 top-[384px] h-[calc(100%-480px)] w-full object-cover object-center md:pointer-events-auto md:inset-0 md:h-full md:translate-x-[10%]"
+        className="pointer-events-none absolute inset-x-0 top-[384px] z-0 h-[calc(100%-480px)] w-full object-cover object-center md:pointer-events-auto md:inset-0 md:h-full md:translate-x-[10%]"
       />
 
       <div ref={contentRef} className="relative z-10 flex min-h-[100svh] flex-col md:h-full md:min-h-0">
-        <div ref={navRef}>
+        <div ref={navRef} className="relative z-50 md:z-auto">
           <Navbar variant="hero" />
         </div>
 

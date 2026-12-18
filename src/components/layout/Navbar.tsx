@@ -42,7 +42,7 @@ export default function Navbar({ variant = "hero", cartCount }: NavbarProps) {
 
   if (variant === "shop") {
     return (
-      <div className="relative">
+      <div className="relative z-50 md:z-auto">
         <nav className="flex items-center justify-between px-8 py-6 md:px-10">
           <Link
             href="/"
@@ -123,7 +123,7 @@ export default function Navbar({ variant = "hero", cartCount }: NavbarProps) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative z-50 lg:z-auto">
       <nav className="flex items-center justify-between px-8 py-6 md:px-10">
         <Link href="/" className="flex items-center gap-2 text-ink">
           <LogoMark />
@@ -178,7 +178,7 @@ export default function Navbar({ variant = "hero", cartCount }: NavbarProps) {
       </nav>
 
       {mobileOpen && (
-        <div className="absolute left-4 right-4 top-full z-50 rounded-3xl border border-black/5 bg-white/95 p-5 shadow-neu-lg backdrop-blur-md lg:hidden">
+        <div className="absolute left-4 right-4 top-full z-50 rounded-3xl border border-black/5 bg-white p-5 shadow-neu-lg lg:hidden">
           <ul className="flex flex-col gap-3 text-sm font-medium text-ink">
             {heroNavLinks.map((link) => (
               <li key={link.label}>
