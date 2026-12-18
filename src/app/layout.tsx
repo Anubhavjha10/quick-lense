@@ -18,7 +18,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "DRIFY — Streetwear. Redefined.",
+  title: "Quick Lense",
   description: "Bold looks. Clean fits. Built to stand out anywhere.",
 };
 
