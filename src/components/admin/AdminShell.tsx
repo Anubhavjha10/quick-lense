@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import gsap from "gsap";
 import {
   LayoutDashboard,
   FolderKanban,
@@ -24,6 +25,7 @@ import {
 } from "lucide-react";
 import { useAdminAuth } from "@/components/admin/AdminAuthContext";
 import { adminFetch } from "@/lib/admin/client";
+import { DEMO_ENTERING_KEY } from "@/lib/admin/demoMode";
 import { formatRelativeTime, getInitials } from "@/lib/admin/utils";
 import type { NotificationRecord, PermissionKey } from "@/lib/admin/types";
 
@@ -118,6 +120,46 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [greeting, setGreeting] = useState("Welcome back");
 
   const notifRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // PHASE 3: Smooth dashboard entrance immediately following the login logo zoom transition
+  useEffect(() => {
+    let entering = false;
+    try {
+      entering = sessionStorage.getItem(DEMO_ENTERING_KEY) === "1";
+      if (entering) sessionStorage.removeItem(DEMO_ENTERING_KEY);
+    } catch {
+      entering = false;
+    }
+    if (!entering) return;
+
+    const ctx = gsap.context(() => {
+      if (sidebarRef.current) {
+        gsap.fromTo(
+          sidebarRef.current,
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }
+        );
+      }
+      if (headerRef.current) {
+        gsap.fromTo(
+          headerRef.current,
+          { opacity: 0, y: -10, scale: 0.99 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.5, delay: 0.08, ease: "power3.out" }
+        );
+      }
+      if (mainRef.current) {
+        gsap.fromTo(
+          mainRef.current,
+          { opacity: 0, y: 14, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.62, delay: 0.14, ease: "power3.out" }
+        );
+      }
+    });
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     setGreeting(getGreeting());
@@ -322,7 +364,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen w-full">
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-[256px] shrink-0 p-4 pr-0 lg:block">
+      <aside ref={sidebarRef} className="sticky top-0 hidden h-screen w-[256px] shrink-0 p-4 pr-0 lg:block">
         <div className="ql-glass ql-scroll h-full overflow-y-auto rounded-[24px]">
           {sidebarContent}
         </div>
@@ -345,7 +387,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col p-4 md:p-5 lg:pl-5">
         {/* Top Header */}
-        <header className="ql-glass sticky top-4 z-40 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[22px] px-4 py-3 sm:px-5">
+        <header ref={headerRef} className="ql-glass sticky top-4 z-40 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[22px] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -493,7 +535,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           </div>
         )}
 
-        <main className="min-w-0 flex-1 pb-8">{children}</main>
+        <main ref={mainRef} className="min-w-0 flex-1 pb-8">{children}</main>
       </div>
     </div>
   );

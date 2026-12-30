@@ -135,6 +135,21 @@
   animation: qlSlideInRight 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.ql-logo-halo {
+  background: radial-gradient(
+    circle,
+    rgba(230, 239, 231, 0.95) 0%,
+    rgba(203, 223, 206, 0.55) 38%,
+    rgba(226, 218, 245, 0.25) 62%,
+    transparent 78%
+  );
+}
+
+.ql-gpu {
+  will-change: transform, opacity, filter;
+  transform: translateZ(0);
+}
+
 .ql-tabular {
   font-variant-numeric: tabular-nums;
 }

@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -14,6 +15,11 @@ import {
   type PublicAdminUser,
 } from "@/lib/admin/types";
 import { adminFetch } from "@/lib/admin/client";
+import {
+  clearDemoSessionClient,
+  DEMO_AUTH_MODE,
+  hasDemoSessionClient,
+} from "@/lib/admin/demoMode";
 
 interface AdminAuthContextValue {
   user: PublicAdminUser;
@@ -46,7 +52,16 @@ export default function AdminAuthProvider({
   const [user, setUser] = useState<PublicAdminUser>(initialUser);
   const [globalSearch, setGlobalSearch] = useState("");
 
+  useEffect(() => {
+    if (!DEMO_AUTH_MODE) return;
+    if (!hasDemoSessionClient()) {
+      clearDemoSessionClient();
+      router.replace("/admin/login");
+    }
+  }, [router]);
+
   const refreshUser = useCallback(async () => {
+    if (DEMO_AUTH_MODE) return;
     try {
       const data = await adminFetch<{ user: PublicAdminUser }>(
         "/api/admin/auth/me"
@@ -58,6 +73,12 @@ export default function AdminAuthProvider({
   }, [router]);
 
   const logout = useCallback(async () => {
+    if (DEMO_AUTH_MODE) {
+      clearDemoSessionClient();
+      router.replace("/admin/login");
+      router.refresh();
+      return;
+    }
     try {
       await fetch("/api/admin/auth/logout", {
         method: "POST",

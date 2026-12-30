@@ -9,6 +9,10 @@ import {
   type PermissionKey,
   type PublicAdminUser,
 } from "@/lib/admin/types";
+import {
+  DEMO_AUTH_MODE,
+  DEMO_SESSION_COOKIE_NAME,
+} from "@/lib/admin/demoMode";
 
 export const SESSION_COOKIE_NAME = "ql_admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -103,6 +107,15 @@ export async function revokeAllUserSessions(
 }
 
 export async function getSessionAdminRecord(): Promise<AdminUserRecord | null> {
+  // TEMPORARY FRONTEND DEMO MODE: accept demo session cookie only when DEMO_AUTH_MODE is true.
+  // Set DEMO_AUTH_MODE = false in src/lib/admin/demoMode.ts to restore strict HttpOnly DB sessions.
+  if (DEMO_AUTH_MODE) {
+    const demoFlag = cookies().get(DEMO_SESSION_COOKIE_NAME)?.value;
+    if (demoFlag !== "active") return null;
+    const db = await readDb();
+    return db.users.find((u) => u.role === "super_admin") ?? null;
+  }
+
   const token = cookies().get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
 
