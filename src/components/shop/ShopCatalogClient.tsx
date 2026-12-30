@@ -8,6 +8,7 @@ import { shopCatalog, shopCategoryTabs } from "@/data/products";
 import { getCollectionBySlug } from "@/data/collections";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import ShopCard from "@/components/shop/ShopCard";
+import type { Product } from "@/types";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "newest";
 
@@ -16,16 +17,42 @@ export default function ShopCatalogClient() {
   const searchParams = useSearchParams();
   const sectionRef = useRef<HTMLElement>(null);
 
+  const [liveProducts, setLiveProducts] = useState<Product[]>(shopCatalog);
+  const [liveCategoryTabs, setLiveCategoryTabs] = useState<string[]>(shopCategoryTabs);
+
   const initialCategory = searchParams.get("category") ?? "All Eyewear";
   const initialCollection = searchParams.get("collection") ?? "";
   const initialQuery = searchParams.get("q") ?? "";
 
-  const [selectedCategory, setSelectedCategory] = useState<string>(
-    shopCategoryTabs.includes(initialCategory) ? initialCategory : "All Eyewear"
-  );
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedCollection, setSelectedCollection] = useState<string>(initialCollection);
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: { products?: Product[]; categoryTabs?: string[] } | null
+        ) => {
+          if (!active || !data) return;
+          if (Array.isArray(data.products)) {
+            setLiveProducts(data.products);
+          }
+          if (Array.isArray(data.categoryTabs) && data.categoryTabs.length > 0) {
+            setLiveCategoryTabs(data.categoryTabs);
+          }
+        }
+      )
+      .catch(() => {
+        // Keep static fallback if catalog API is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const paramCat = searchParams.get("category") ?? "All Eyewear";
@@ -33,11 +60,11 @@ export default function ShopCatalogClient() {
     const paramQ = searchParams.get("q") ?? "";
 
     setSelectedCategory(
-      shopCategoryTabs.includes(paramCat) ? paramCat : "All Eyewear"
+      liveCategoryTabs.includes(paramCat) ? paramCat : "All Eyewear"
     );
     setSelectedCollection(paramCol);
     if (paramQ) setSearchQuery(paramQ);
-  }, [searchParams]);
+  }, [searchParams, liveCategoryTabs]);
 
   useScrollReveal(sectionRef, {
     selector: ".shop-reveal",
@@ -78,7 +105,7 @@ export default function ShopCatalogClient() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const list = shopCatalog.filter((product) => {
+    const list = liveProducts.filter((product) => {
       if (
         selectedCategory !== "All Eyewear" &&
         !product.filterTags?.includes(selectedCategory) &&
@@ -120,7 +147,7 @@ export default function ShopCatalogClient() {
       return [...list].sort((a, b) => b.id - a.id);
     }
     return list;
-  }, [selectedCategory, selectedCollection, searchQuery, sortBy]);
+  }, [liveProducts, selectedCategory, selectedCollection, searchQuery, sortBy]);
 
   return (
     <section ref={sectionRef} className="w-full bg-offwhite px-5 pb-24 pt-4 md:px-14 md:pt-8">
@@ -151,7 +178,7 @@ export default function ShopCatalogClient() {
                 <ArrowRight size={14} />
               </Link>
               <span className="rounded-full bg-offwhite px-4 py-2.5 text-xs font-semibold text-ink/70">
-                {shopCatalog.length} Frames Available
+                {liveProducts.length} Frames Available
               </span>
             </div>
           </div>
@@ -200,7 +227,7 @@ export default function ShopCatalogClient() {
             <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
               <p className="text-xs font-medium text-ink/55">
                 Showing <span className="font-semibold text-ink">{filteredProducts.length}</span>{" "}
-                of {shopCatalog.length} frames
+                of {liveProducts.length} frames
               </p>
 
               <div className="relative">
@@ -225,7 +252,7 @@ export default function ShopCatalogClient() {
 
           {/* Category Filter Pills */}
           <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            {shopCategoryTabs.map((category) => {
+            {liveCategoryTabs.map((category) => {
               const active = selectedCategory === category;
               return (
                 <button

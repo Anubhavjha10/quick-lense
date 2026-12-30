@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, ShoppingBag, Heart } from "lucide-react";
+import { X, Plus, Minus, Trash2, ShoppingBag, Heart, Loader2, ArrowLeft } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { shopCatalog } from "@/data/products";
+import type { Product } from "@/types";
 
 export default function CartDrawer() {
   const {
@@ -23,18 +24,88 @@ export default function CartDrawer() {
 
   const [tab, setTab] = useState<"bag" | "wishlist">("bag");
   const [checkedOut, setCheckedOut] = useState<boolean>(false);
+  const [checkoutStep, setCheckoutStep] = useState<boolean>(false);
+  const [orderNumber, setOrderNumber] = useState<string>("");
+  const [submittingOrder, setSubmittingOrder] = useState<boolean>(false);
+  const [orderError, setOrderError] = useState<string>("");
+  const [customerName, setCustomerName] = useState<string>("");
+  const [customerEmail, setCustomerEmail] = useState<string>("");
+  const [customerPhone, setCustomerPhone] = useState<string>("");
+  const [shippingAddress, setShippingAddress] = useState<string>("");
+  const [paymentMethod, setPaymentMethod] = useState<string>("Cash on Delivery");
+  const [liveProducts, setLiveProducts] = useState<Product[]>(shopCatalog);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    let active = true;
+    fetch("/api/catalog", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { products?: Product[] } | null) => {
+        if (active && Array.isArray(data?.products)) {
+          setLiveProducts(data.products);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 
-  const wishlistProducts = shopCatalog.filter((p) => wishlistIds.includes(p.id));
+  const wishlistProducts = liveProducts.filter((p) => wishlistIds.includes(p.id));
 
   const handleCheckout = (): void => {
-    setCheckedOut(true);
-    clearCart();
+    setOrderError("");
+    setCheckoutStep(true);
+  };
+
+  const handlePlaceOrder = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    setOrderError("");
+    setSubmittingOrder(true);
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName,
+          customerEmail,
+          customerPhone,
+          shippingAddress,
+          paymentMethod,
+          items: cartItems.map((i) => ({
+            productId: i.productId,
+            quantity: i.quantity,
+            size: i.size,
+            colorName: i.colorName,
+            colorHex: i.colorHex,
+          })),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        orderNumber?: string;
+      };
+      if (!res.ok) {
+        setOrderError(data.error || "Unable to place order.");
+        return;
+      }
+      setOrderNumber(data.orderNumber || "");
+      setCheckoutStep(false);
+      setCheckedOut(true);
+      clearCart();
+    } catch {
+      setOrderError("Network error while placing order. Please try again.");
+    } finally {
+      setSubmittingOrder(false);
+    }
   };
 
   const handleClose = (): void => {
     setCheckedOut(false);
+    setCheckoutStep(false);
+    setOrderError("");
     closeCart();
   };
 
@@ -86,9 +157,14 @@ export default function CartDrawer() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-offwhite text-ink shadow-neu">
                     <ShoppingBag size={24} />
                   </span>
-                  <h3 className="mt-5 text-xl font-bold text-ink">Order Confirmed</h3>
+                  <h3 className="mt-5 text-xl font-bold text-ink">Order Placed</h3>
+                  {orderNumber && (
+                    <p className="mt-2 rounded-full bg-offwhite px-3.5 py-1 font-mono text-xs font-semibold text-ink">
+                      {orderNumber}
+                    </p>
+                  )}
                   <p className="mt-2 max-w-xs text-sm text-ink/60">
-                    Thank you for shopping with Quick Lense. Your eyewear order has been placed.
+                    Thank you for shopping with Quick Lense. Your order is recorded and awaiting confirmation.
                   </p>
                   <Link
                     href="/shop"
@@ -98,6 +174,90 @@ export default function CartDrawer() {
                     CONTINUE SHOPPING
                   </Link>
                 </div>
+              ) : checkoutStep ? (
+                <form
+                  id="ql-storefront-checkout"
+                  onSubmit={handlePlaceOrder}
+                  className="space-y-4"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setCheckoutStep(false)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/60 hover:text-ink"
+                  >
+                    <ArrowLeft size={14} />
+                    Back to bag
+                  </button>
+                  <h3 className="text-lg font-bold text-ink">Delivery Details</h3>
+                  {orderError && (
+                    <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
+                      {orderError}
+                    </p>
+                  )}
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-ink/70">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-black/10 bg-offwhite px-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-ink/70">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={customerEmail}
+                      onChange={(e) => setCustomerEmail(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-black/10 bg-offwhite px-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-ink/70">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-black/10 bg-offwhite px-3.5 text-sm text-ink focus:border-ink focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-ink/70">
+                      Shipping Address *
+                    </label>
+                    <textarea
+                      rows={3}
+                      required
+                      value={shippingAddress}
+                      onChange={(e) => setShippingAddress(e.target.value)}
+                      className="w-full rounded-xl border border-black/10 bg-offwhite p-3 text-sm text-ink focus:border-ink focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-ink/70">
+                      Payment Method
+                    </label>
+                    <select
+                      value={paymentMethod}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-black/10 bg-offwhite px-3 text-sm text-ink focus:border-ink focus:outline-none"
+                    >
+                      <option value="Cash on Delivery">Cash on Delivery</option>
+                      <option value="Bank Transfer (Pending Verification)">
+                        Bank Transfer (Pending Verification)
+                      </option>
+                    </select>
+                  </div>
+                </form>
               ) : cartItems.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-offwhite text-ink/50 shadow-neu">
@@ -205,14 +365,29 @@ export default function CartDrawer() {
                   <span className="font-medium text-ink/60">Subtotal</span>
                   <span className="text-lg font-bold text-ink">${cartSubtotal.toFixed(2)}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCheckout}
-                  className="flex w-full items-center justify-between rounded-2xl bg-ink px-6 py-4 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.01]"
-                >
-                  <span>CHECKOUT</span>
-                  <span>${cartSubtotal.toFixed(2)}</span>
-                </button>
+                {checkoutStep ? (
+                  <button
+                    type="submit"
+                    form="ql-storefront-checkout"
+                    disabled={submittingOrder}
+                    className="flex w-full items-center justify-between rounded-2xl bg-ink px-6 py-4 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.01] disabled:opacity-60"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      {submittingOrder && <Loader2 size={15} className="animate-spin" />}
+                      {submittingOrder ? "PLACING ORDER..." : "PLACE ORDER"}
+                    </span>
+                    <span>${cartSubtotal.toFixed(2)}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleCheckout}
+                    className="flex w-full items-center justify-between rounded-2xl bg-ink px-6 py-4 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.01]"
+                  >
+                    <span>CHECKOUT</span>
+                    <span>${cartSubtotal.toFixed(2)}</span>
+                  </button>
+                )}
               </div>
             )}
           </>

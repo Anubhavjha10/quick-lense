@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "usr_admin_root",
+      "username": "admin",
+      "name": "Quick Lense Admin",
+      "email": "admin@quicklense.local",
+      "avatar": "",
+      "role": "super_admin",
+      "roleTitle": "Main Administrator",
+      "status": "active",
+      "permissions": [
+        "dashboard.view",
+        "categories.view",
+        "categories.add",
+        "categories.edit",
+        "categories.delete",
+        "products.view",
+        "products.add",
+        "products.edit",
+        "products.delete",
+        "orders.view",
+        "orders.edit",
+        "delivery.view",
+        "delivery.add",
+        "delivery.edit",
+        "delivery.delete",
+        "payments.view",
+        "subadmins.manage",
+        "settings.access"
+      ],
+      "passwordHash": "scrypt:16384:8a85151ed2bdbe656960d60f14697f44:9aadc9bb68aa6b70b512a03a8010fe5b02a1566c15dcbae7212e57f6309832751d27b5c13c093c130c04e5311b9f5bcb275dae0865b5c5f91b9b29832e9e6c0a",
+      "mustChangePassword": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z",
+      "lastLoginAt": "2026-12-30T04:53:15.936Z"
+    }
+  ],
+  "sessions": [
+    {
+      "tokenHash": "831ecf9b7f9b0ddd06fc1e32738d18c6c6fe8964601e1661fa0aa57d770c7d35",
+      "userId": "usr_admin_root",
+      "createdAt": "2026-12-30T04:53:15.936Z",
+      "expiresAt": "2027-01-06T04:53:15.936Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_1",
+      "name": "Optical Frames",
+      "slug": "optical-frames",
+      "description": "Lightweight acetate and slim metal optical frames crafted for balanced all-day comfort.",
+      "image": "/offer/18c0af0c-f4a1-484f-9141-297401d80cbf.png",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": "cat_2",
+      "name": "Sunglasses",
+      "slug": "sunglasses",
+      "description": "Tinted sun lenses across timeless and modern silhouettes built for everyday outdoor wear.",
+      "image": "/others/8028e4627b84d16f84581f0bc379e0ad.jpg",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": "cat_3",
+      "name": "Aviators",
+      "slug": "aviators",
+      "description": "Iconic teardrop aviator frames sculpted with double bridges and slender metallic temples.",
+      "image": "/others/cc9c75a9eb7c6e5cee1975ceedb0d9a0.jpg",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": "cat_4",
+      "name": "Wayfarer",
+      "slug": "wayfarer",
+      "description": "Classic trapezoidal acetate frames delivering confident everyday framing and crisp edges.",
+      "image": "/others/146c86a67aec1b902ab4ecef836dfb04.jpg",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": "cat_5",
+      "name": "Round Frames",
+      "slug": "round-frames",
+      "description": "Balanced round silhouettes with keyhole bridges and contoured rims for effortless style.",
+      "image": "/others/f3ad03722e2a8cdb3bfbd672040769f5.jpg",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": "cat_6",
+      "name": "Square & Rectangle",
+      "slug": "square-and-rectangle",
+      "description": "Structured square and rectangular profiles engineered with beveled acetate and clean lines.",
+      "image": "/others/9e63a89253fd2a7372e9e4732a586374.jpg",
+      "status": "active",
+      "isCollectionTab": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Classic Rectangle Optical Frame",
+      "category": "Optical Frames",
+      "description": "A structured rectangle optical frame crafted in lightweight acetate with sculpted nose pads and balanced temple arms for crisp everyday wear.",
+      "price": 110,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-1.png",
+      "images": [
+        "/images/products/dress-1.png"
+      ],
+      "rating": 4.5,
+      "reviews": 66,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#2C3A4B"
+        },
+        {
+          "name": "Ecru",
+          "hex": "#E7DFCF"
+        },
+        {
+          "name": "Matte Black",
+          "hex": "#111111"
+        }
+      ],
+      "frameShape": "Rectangle",
+      "frameMaterial": "Acetate & Metal",
+      "badge": "",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames",
+        "Square & Rectangle"
+      ],
+      "collectionSlugs": [
+        "the-classics",
+        "everyday-eyewear",
+        "urban-essentials"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 2,
+      "name": "Premium Square Acetate Frame",
+      "category": "Optical Frames",
+      "description": "Bold square silhouette cut from polished acetate with keyhole bridge detailing and smooth hinges for comfortable all-day optical wear.",
+      "price": 64,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-2.png",
+      "images": [
+        "/images/products/dress-2.png"
+      ],
+      "rating": 4.6,
+      "reviews": 102,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Forest",
+          "hex": "#33422F"
+        },
+        {
+          "name": "Champagne",
+          "hex": "#E7DFCF"
+        },
+        {
+          "name": "Slate Grey",
+          "hex": "#8C8C88"
+        }
+      ],
+      "frameShape": "Square",
+      "frameMaterial": "Polished Acetate",
+      "badge": "POPULAR",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames",
+        "Square & Rectangle"
+      ],
+      "collectionSlugs": [
+        "the-classics",
+        "everyday-eyewear",
+        "statement-frames"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 3,
+      "name": "Slim Metal Optical Frame",
+      "category": "Optical Frames",
+      "description": "A clean-lined metal optical frame with a slender bridge and adjustable nose pads, engineered for a straight, featherlight everyday fit.",
+      "price": 74,
+      "originalPrice": null,
+      "stock": 6,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-3.png",
+      "images": [
+        "/images/products/dress-3.png"
+      ],
+      "rating": 4.5,
+      "reviews": 49,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Ink Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Sand",
+          "hex": "#E7DFCF"
+        },
+        {
+          "name": "Sage",
+          "hex": "#7C8570"
+        }
+      ],
+      "frameShape": "Geometric",
+      "frameMaterial": "Lightweight Metal",
+      "badge": "",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames"
+      ],
+      "collectionSlugs": [
+        "everyday-eyewear",
+        "urban-essentials"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 4,
+      "name": "Retro Round Sunglasses",
+      "category": "Sunglasses",
+      "description": "Round-lens sunglasses featuring contoured acetate rims, a classic saddle bridge, and tinted sun lenses for effortless everyday framing.",
+      "price": 68,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-4.png",
+      "images": [
+        "/images/products/dress-4.png"
+      ],
+      "rating": 4.6,
+      "reviews": 88,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Burgundy",
+          "hex": "#8C2B4F"
+        },
+        {
+          "name": "Rose",
+          "hex": "#D98FA0"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#111111"
+        }
+      ],
+      "frameShape": "Round",
+      "frameMaterial": "Acetate",
+      "badge": "",
+      "filterTags": [
+        "All Eyewear",
+        "Sunglasses",
+        "Round Frames"
+      ],
+      "collectionSlugs": [
+        "premium-sunglasses",
+        "statement-frames"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 5,
+      "name": "Classic Aviator Sunglasses",
+      "category": "Sunglasses",
+      "description": "Teardrop aviator sunglasses with a sleek double bridge and slim metallic temples — a timeless shape designed for balanced coverage.",
+      "price": 118,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-5.png",
+      "images": [
+        "/images/products/dress-5.png"
+      ],
+      "rating": 4.5,
+      "reviews": 70,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "50",
+      "colors": [
+        {
+          "name": "Matte Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Gunmetal",
+          "hex": "#3A3A3A"
+        },
+        {
+          "name": "Warm Ecru",
+          "hex": "#E7DFCF"
+        }
+      ],
+      "frameShape": "Aviator",
+      "frameMaterial": "Brushed Metal",
+      "badge": "ICONIC",
+      "filterTags": [
+        "All Eyewear",
+        "Sunglasses",
+        "Aviators"
+      ],
+      "collectionSlugs": [
+        "aviator-collection",
+        "premium-sunglasses",
+        "the-classics"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 6,
+      "name": "Modern Square Sunglasses",
+      "category": "Sunglasses",
+      "description": "Full-rim square sunglasses with beveled edges and wide temple arms, finished in rich tonal acetate for confident daily wear.",
+      "price": 104,
+      "originalPrice": null,
+      "stock": 6,
+      "lowStockThreshold": 8,
+      "image": "/images/products/dress-6.png",
+      "images": [
+        "/images/products/dress-6.png"
+      ],
+      "rating": 4.7,
+      "reviews": 133,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Maroon",
+          "hex": "#5C1F1A"
+        },
+        {
+          "name": "Warm Stone",
+          "hex": "#B8AFA0"
+        },
+        {
+          "name": "Black",
+          "hex": "#111111"
+        }
+      ],
+      "frameShape": "Square",
+      "frameMaterial": "Beveled Acetate",
+      "badge": "TOP RATED",
+      "filterTags": [
+        "All Eyewear",
+        "Sunglasses",
+        "Square & Rectangle"
+      ],
+      "collectionSlugs": [
+        "premium-sunglasses",
+        "urban-essentials",
+        "statement-frames"
+      ],
+      "imageStyle": "contain",
+      "status": "active",
+      "featured": true,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 7,
+      "name": "Vintage Clubmaster Frame",
+      "category": "Optical Frames",
+      "description": "Semi-rimless browline optical frame with gold-tone bridge and sculpted temples.",
+      "price": 78,
+      "originalPrice": 96,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/others/8028e4627b84d16f84581f0bc379e0ad.jpg",
+      "images": [
+        "/others/8028e4627b84d16f84581f0bc379e0ad.jpg"
+      ],
+      "rating": 4.6,
+      "reviews": 54,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Tortoise",
+          "hex": "#5A4636"
+        },
+        {
+          "name": "Matte Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Sage",
+          "hex": "#7C8570"
+        }
+      ],
+      "frameShape": "Browline",
+      "frameMaterial": "Acetate & Alloy",
+      "badge": "NEW",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames"
+      ],
+      "collectionSlugs": [
+        "the-classics",
+        "everyday-eyewear"
+      ],
+      "imageStyle": "cover",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 8,
+      "name": "Modern Round Optical Frame",
+      "category": "Optical Frames",
+      "description": "Lightweight round acetate frame with slim keyhole bridge and balanced fit.",
+      "price": 82,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/others/f3ad03722e2a8cdb3bfbd672040769f5.jpg",
+      "images": [
+        "/others/f3ad03722e2a8cdb3bfbd672040769f5.jpg"
+      ],
+      "rating": 4.7,
+      "reviews": 61,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "50",
+      "colors": [
+        {
+          "name": "Teal",
+          "hex": "#2C3A4B"
+        },
+        {
+          "name": "Cream",
+          "hex": "#E7DFCF"
+        },
+        {
+          "name": "Black",
+          "hex": "#111111"
+        }
+      ],
+      "frameShape": "Round",
+      "frameMaterial": "Lightweight Acetate",
+      "badge": "NEW",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames",
+        "Round Frames"
+      ],
+      "collectionSlugs": [
+        "everyday-eyewear",
+        "urban-essentials"
+      ],
+      "imageStyle": "cover",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 9,
+      "name": "Premium Wayfarer Sunglasses",
+      "category": "Sunglasses",
+      "description": "Classic trapezoidal sunglasses in glossy acetate with dark tinted lenses.",
+      "price": 88,
+      "originalPrice": 104,
+      "stock": 6,
+      "lowStockThreshold": 8,
+      "image": "/others/146c86a67aec1b902ab4ecef836dfb04.jpg",
+      "images": [
+        "/others/146c86a67aec1b902ab4ecef836dfb04.jpg"
+      ],
+      "rating": 4.8,
+      "reviews": 95,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Jet Black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Warm Stone",
+          "hex": "#B8AFA0"
+        },
+        {
+          "name": "Navy",
+          "hex": "#2C3A4B"
+        }
+      ],
+      "frameShape": "Wayfarer",
+      "frameMaterial": "Glossy Acetate",
+      "badge": "NEW",
+      "filterTags": [
+        "All Eyewear",
+        "Sunglasses",
+        "Wayfarer"
+      ],
+      "collectionSlugs": [
+        "premium-sunglasses",
+        "urban-essentials",
+        "the-classics"
+      ],
+      "imageStyle": "cover",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    },
+    {
+      "id": 10,
+      "name": "Minimalist Transparent Frame",
+      "category": "Optical Frames",
+      "description": "Crystal-clear optical frame shaped with soft edges for an understated look.",
+      "price": 74,
+      "originalPrice": null,
+      "stock": 24,
+      "lowStockThreshold": 8,
+      "image": "/others/9e63a89253fd2a7372e9e4732a586374.jpg",
+      "images": [
+        "/others/9e63a89253fd2a7372e9e4732a586374.jpg"
+      ],
+      "rating": 4.5,
+      "reviews": 42,
+      "sizes": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "defaultSize": "52",
+      "colors": [
+        {
+          "name": "Crystal Clear",
+          "hex": "#E7DFCF"
+        },
+        {
+          "name": "Slate",
+          "hex": "#8C8C88"
+        },
+        {
+          "name": "Ink",
+          "hex": "#111111"
+        }
+      ],
+      "frameShape": "Square",
+      "frameMaterial": "Clear Acetate",
+      "badge": "NEW",
+      "filterTags": [
+        "All Eyewear",
+        "Optical Frames",
+        "Square & Rectangle"
+      ],
+      "collectionSlugs": [
+        "everyday-eyewear",
+        "statement-frames"
+      ],
+      "imageStyle": "cover",
+      "status": "active",
+      "featured": false,
+      "createdAt": "2026-12-30T04:53:15.636Z",
+      "updatedAt": "2026-12-30T04:53:15.636Z"
+    }
+  ],
+  "orders": [],
+  "deliveryPartners": [],
+  "payments": [],
+  "activities": [
+    {
+      "actorId": "usr_admin_root",
+      "actorName": "Quick Lense Admin",
+      "action": "login",
+      "entityType": "auth",
+      "entityId": "usr_admin_root",
+      "summary": "Quick Lense Admin signed in to the admin panel.",
+      "id": "act_c62ae1203b73afc9",
+      "createdAt": "2026-12-30T04:53:15.974Z"
+    },
+    {
+      "id": "act_bd73a681ddf4851e",
+      "actorId": "usr_admin_root",
+      "actorName": "System",
+      "action": "initialize",
+      "entityType": "settings",
+      "entityId": "quicklense",
+      "summary": "Initialized Quick Lense admin database with 6 categories and 10 existing catalog frames.",
+      "createdAt": "2026-12-30T04:53:15.636Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_8c919623e2c6c520",
+      "title": "Temporary admin password active",
+      "message": "Update the initial administrator password from your Profile page for production security.",
+      "type": "system",
+      "read": false,
+      "href": "/admin/profile",
+      "createdAt": "2026-12-30T04:53:15.636Z"
+    }
+  ],
+  "settings": {
+    "storeName": "Quick Lense",
+    "supportEmail": "",
+    "supportPhone": "",
+    "currency": "USD",
+    "lowStockDefault": 8,
+    "defaultShippingFee": 0,
+    "freeShippingThreshold": 0,
+    "updatedAt": "2026-12-30T04:53:15.636Z"
+  }
+}

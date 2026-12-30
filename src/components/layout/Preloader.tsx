@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const FALLBACK_MS = 2400;
 
 export default function Preloader() {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const [hiding, setHiding] = useState<boolean>(false);
   const [hidden, setHidden] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (isAdminRoute) return;
     document.body.style.overflow = "hidden";
 
     const finish = (): void => setHiding(true);
@@ -22,16 +26,16 @@ export default function Preloader() {
       clearTimeout(fallback);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [isAdminRoute]);
 
   useEffect(() => {
-    if (!hiding) return;
+    if (isAdminRoute || !hiding) return;
     document.body.style.overflow = "";
     const timeout = setTimeout(() => setHidden(true), 600);
     return () => clearTimeout(timeout);
-  }, [hiding]);
+  }, [hiding, isAdminRoute]);
 
-  if (hidden) return null;
+  if (isAdminRoute || hidden) return null;
 
   return (
     <div

@@ -1,0 +1,156 @@
+.ql-admin-bg {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f6f5f1;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(203, 223, 206, 0.56) 0px, transparent 42%),
+    radial-gradient(at 92% 8%, rgba(226, 218, 245, 0.5) 0px, transparent 40%),
+    radial-gradient(at 80% 88%, rgba(248, 238, 201, 0.48) 0px, transparent 42%),
+    radial-gradient(at 15% 85%, rgba(214, 231, 246, 0.48) 0px, transparent 45%);
+  background-attachment: fixed;
+  color: #191c19;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ql-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 30px -10px rgba(24, 28, 24, 0.06),
+    0 1px 2px rgba(24, 28, 24, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ql-glass-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 60px -16px rgba(24, 28, 24, 0.14),
+    0 2px 8px rgba(24, 28, 24, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ql-glass-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.ql-glass-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 38px -12px rgba(24, 28, 24, 0.09),
+    0 2px 4px rgba(24, 28, 24, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.ql-input {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(25, 28, 25, 0.09);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.ql-input:hover {
+  border-color: rgba(95, 127, 102, 0.35);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.ql-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(95, 127, 102, 0.72);
+  box-shadow: 0 0 0 4px rgba(125, 155, 132, 0.18);
+}
+
+/* Soft floating ambient orbs for Liquid Glass login backdrop */
+.ql-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  pointer-events: none;
+  opacity: 0.65;
+  animation: qlOrbFloat 16s ease-in-out infinite;
+}
+
+@keyframes qlOrbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes qlFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qlDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qlSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ql-animate-modal {
+  animation: qlFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ql-animate-dropdown {
+  animation: qlDropdownIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ql-animate-toast {
+  animation: qlSlideInRight 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ql-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for admin tables and sidebar */
+.ql-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ql-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ql-scroll::-webkit-scrollbar-thumb {
+  background: rgba(25, 28, 25, 0.14);
+  border-radius: 999px;
+}
+.ql-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(25, 28, 25, 0.24);
+}
