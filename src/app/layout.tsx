@@ -4,6 +4,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/animations/SmoothScrollProvider";
 import Preloader from "@/components/layout/Preloader";
+import SiteNavbar from "@/components/layout/SiteNavbar";
 import StoreProvider from "@/components/store/StoreProvider";
 
 const inter = Inter({
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="bg-offwhite font-sans text-ink antialiased">
         <Preloader />
         <StoreProvider>
+          <SiteNavbar />
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </StoreProvider>
       </body>

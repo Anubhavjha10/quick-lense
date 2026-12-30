@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CollectionsShowcase from "@/components/collections/CollectionsShowcase";
 
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 
 export default function CollectionsPage() {
   return (
-    <main className="min-h-screen bg-offwhite">
-      <Navbar variant="shop" />
+    <main className="min-h-screen bg-offwhite pt-[92px]">
       <CollectionsShowcase />
       <Footer />
     </main>

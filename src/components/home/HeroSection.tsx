@@ -11,7 +11,6 @@ import {
   Youtube,
 } from "lucide-react";
 import { gsap } from "@/lib/animations/gsap";
-import Navbar from "@/components/layout/Navbar";
 import VideoCutout from "@/components/animations/VideoCutout";
 import type { HeroInfoCard, HeroStat } from "@/types";
 
@@ -47,7 +46,6 @@ const stats: HeroStat[] = [
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
@@ -69,12 +67,10 @@ export default function HeroSection() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.fromTo(navRef.current, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
-        .fromTo(
+      tl.fromTo(
           badgeRef.current,
           { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6 },
-          "-=0.35"
+          { y: 0, opacity: 1, duration: 0.6 }
         )
         .fromTo(
           line1Ref.current,
@@ -140,10 +136,7 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-x-0 top-[384px] z-0 h-[calc(100%-480px)] w-full object-cover object-center md:pointer-events-auto md:inset-0 md:h-full md:translate-x-[10%]"
       />
 
-      <div ref={contentRef} className="relative z-10 flex min-h-[100svh] flex-col md:h-full md:min-h-0">
-        <div ref={navRef} className="relative z-50 md:z-auto">
-          <Navbar variant="hero" />
-        </div>
+      <div ref={contentRef} className="relative z-10 flex min-h-[100svh] flex-col pt-[96px] md:h-full md:min-h-0 md:pt-[100px]">
 
         <div className="grid flex-1 grid-cols-12 items-start gap-6 px-5 pt-2 md:items-center md:gap-8 md:px-14 md:pt-0">
           <div className="col-span-12 flex flex-col gap-4 md:gap-7 lg:col-span-7">

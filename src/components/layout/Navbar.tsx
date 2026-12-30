@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
@@ -28,6 +28,20 @@ export default function Navbar({ variant = "hero", cartCount }: NavbarProps) {
   const pathname = usePathname();
   const { cartCount: storeCartCount, openCart } = useStore();
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+  const [scrolled, setScrolled] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onScroll = (): void => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const displayCount = cartCount ?? storeCartCount;
 
@@ -123,11 +137,21 @@ export default function Navbar({ variant = "hero", cartCount }: NavbarProps) {
   }
 
   return (
-    <div className="relative z-50 lg:z-auto">
-      <nav className="flex items-center justify-between px-8 py-6 md:px-10">
-        <Link href="/" className="flex items-center gap-2 text-ink">
+    <div
+      className={`relative w-full transition-all duration-300 ${
+        scrolled
+          ? "border-b border-black/[0.06] bg-white/80 shadow-[0_8px_30px_-14px_rgba(17,17,17,0.14)] backdrop-blur-xl"
+          : "bg-transparent"
+      }`}
+    >
+      <nav
+        className={`flex items-center justify-between px-5 transition-all duration-300 sm:px-8 md:px-10 ${
+          scrolled ? "py-4" : "py-6"
+        }`}
+      >
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-ink">
           <LogoMark />
-          <span className="text-sm font-semibold tracking-[0.25em]">Quick Lense</span>
+          <span className="whitespace-nowrap text-sm font-semibold tracking-[0.25em]">Quick Lense</span>
         </Link>
 
         <ul className="hidden items-center gap-8 text-sm font-medium text-ink/80 lg:flex">

@@ -1,7 +1,6 @@
 "use client";
 
 import type { RefObject } from "react";
-import Navbar from "@/components/layout/Navbar";
 import type { Product } from "@/types";
 
 interface ProductStageProps {
@@ -22,9 +21,7 @@ export default function ProductStage({
   onNext,
 }: ProductStageProps) {
   return (
-    <div className="relative flex min-h-0 flex-col bg-white">
-      <Navbar variant="shop" />
-
+    <div className="relative flex min-h-0 flex-col bg-white pt-4 lg:pt-[88px]">
       <div className="relative flex h-[215px] items-center justify-center overflow-hidden px-3 pb-0 pt-1 sm:h-[260px] sm:px-6 sm:py-3 lg:h-auto lg:min-h-0 lg:flex-1 lg:items-end lg:px-6 lg:py-6 main-img-container">
         <button
           type="button"
