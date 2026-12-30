@@ -25,17 +25,17 @@ export default function ProductStage({
     <div className="relative flex min-h-0 flex-col bg-white">
       <Navbar variant="shop" />
 
-      <div className="relative flex h-[290px] items-center justify-center overflow-hidden px-4 py-2 sm:h-[330px] sm:px-6 sm:py-4 lg:h-auto lg:min-h-0 lg:flex-1 lg:items-end lg:px-6 lg:py-6 main-img-container">
+      <div className="relative flex h-[215px] items-center justify-center overflow-hidden px-3 pb-0 pt-1 sm:h-[260px] sm:px-6 sm:py-3 lg:h-auto lg:min-h-0 lg:flex-1 lg:items-end lg:px-6 lg:py-6 main-img-container">
         <button
           type="button"
           onClick={onPrev}
-          className="absolute left-3 top-1/2 z-40 -translate-y-1/2 text-xs font-semibold tracking-wide text-ink/60 transition-colors hover:text-ink sm:left-6 sm:text-sm md:left-10"
+          className="absolute left-3 top-1/2 z-40 -translate-y-1/2 text-[11px] font-semibold tracking-wide text-ink/60 transition-colors hover:text-ink sm:left-6 sm:text-sm md:left-10"
         >
           ‹ PREV
         </button>
 
         {/* Q2 Thumbnail */}
-        <div className="pointer-events-none absolute bottom-2 left-3 z-10 h-[30%] w-[72px] sm:left-4 sm:w-[90px] lg:bottom-6 lg:left-6 lg:h-[42%] lg:w-[120px]">
+        <div className="pointer-events-none absolute bottom-1 left-2 z-10 h-[32%] w-[62px] sm:bottom-2 sm:left-4 sm:w-[90px] lg:bottom-6 lg:left-6 lg:h-[42%] lg:w-[120px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={q2Product.image}
@@ -49,7 +49,7 @@ export default function ProductStage({
         </div>
 
         {/* Q1 Thumbnail */}
-        <div className="pointer-events-none absolute bottom-2 left-[52px] z-20 h-[40%] w-[96px] sm:left-[68px] sm:w-[120px] lg:bottom-6 lg:left-[94px] lg:h-[58%] lg:w-[160px]">
+        <div className="pointer-events-none absolute bottom-1 left-[42px] z-20 h-[42%] w-[82px] sm:bottom-2 sm:left-[68px] sm:w-[120px] lg:bottom-6 lg:left-[94px] lg:h-[58%] lg:w-[160px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={q1Product.image}
@@ -63,7 +63,7 @@ export default function ProductStage({
         </div>
 
         {/* Main Stage */}
-        <div className="relative z-30 flex h-full w-full max-w-[290px] items-center justify-center sm:max-w-[350px] lg:max-w-[480px] lg:items-end">
+        <div className="relative z-30 flex h-full w-full max-w-[230px] items-center justify-center sm:max-w-[300px] lg:max-w-[480px] lg:items-end">
           <div className="parallax-wrapper pointer-events-none absolute inset-0 lg:-top-[5%] lg:left-0 lg:w-full lg:h-[110%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -82,7 +82,7 @@ export default function ProductStage({
         <button
           type="button"
           onClick={onNext}
-          className="absolute right-3 top-1/2 z-40 -translate-y-1/2 text-xs font-semibold tracking-wide text-ink/60 transition-colors hover:text-ink sm:right-6 sm:text-sm md:right-10"
+          className="absolute right-3 top-1/2 z-40 -translate-y-1/2 text-[11px] font-semibold tracking-wide text-ink/60 transition-colors hover:text-ink sm:right-6 sm:text-sm md:right-10"
         >
           NEXT ›
         </button>

@@ -150,7 +150,7 @@ export default function ShopCatalogClient() {
   }, [liveProducts, selectedCategory, selectedCollection, searchQuery, sortBy]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-offwhite px-5 pb-24 pt-4 md:px-14 md:pt-8">
+    <section ref={sectionRef} className="w-full overflow-x-clip bg-offwhite px-3 pb-20 pt-3 sm:px-5 sm:pb-24 sm:pt-4 md:px-14 md:pt-8">
       <div className="mx-auto max-w-[1400px]">
         {/* Editorial Shop Banner */}
         <div className="shop-reveal grid grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-neu lg:h-[280px] lg:grid-cols-[1.25fr_0.75fr]">
@@ -289,7 +289,7 @@ export default function ShopCatalogClient() {
 
         {/* Product Grid or Empty State */}
         {filteredProducts.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-3">
             {filteredProducts.map((product) => (
               <ShopCard key={product.id} product={product} />
             ))}
